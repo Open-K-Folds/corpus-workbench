@@ -16,6 +16,10 @@ appearance and grade -25 in dark appearance. Each name in `ui/src/icons.ts`
 shapes to one distinct glyph in all four combinations. Decorative glyphs are
 hidden from the accessibility tree. Icon-only controls supply an accessible name.
 
+The browser tab and Windows application icon use the header's `orbit` glyph
+(U+F426). Its outline in `ui/src/assets/workbench-icon.svg` comes from this
+subset at fill 0 and grade -25, with the dark header's mint and charcoal colors.
+
 Subset SHA-256: b9c0219c0faec1f4ab2eb9cc710458967c5626d1c5e267486921139a8c66a618
 Google Fonts API response version: v385.
 

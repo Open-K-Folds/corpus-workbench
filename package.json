@@ -17,6 +17,7 @@
   "devDependencies": {
     "@electron/packager": "20.3.0",
     "@playwright/test": "1.56.1",
+    "@resvg/resvg-js": "2.6.2",
     "electron": "44.11.6"
   }
 }

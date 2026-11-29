@@ -22,7 +22,8 @@ Binary preview packages must include retained dependency license files and the
 exact corresponding source commit, build instructions, platform and checksums.
 
 Google Material Symbols Outlined: Copyright Google LLC, Apache License 2.0.
-The UI bundles a local compact-control font subset. Axis choices, retrieval
+The UI bundles a local compact-control font subset. The browser tab and desktop
+application use its orbit glyph for their icons. Axis choices, retrieval
 provenance, checksum and the full license are retained under
 ui/public/third-party/material-symbols/ and copied to built UI distributions.
 
