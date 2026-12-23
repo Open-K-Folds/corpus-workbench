@@ -1,112 +1,113 @@
-# Corpus workbench
+# Open-K-Folds Corpus Workbench
 
-The [Codex workspace goals](docs/CODEX-WORKSPACE-GOALS.md) track the desktop redesign and the exercises used to verify it.
+Corpus Workbench is a local editor for researchers working with recordings and transcripts. Listen alongside the text, correct a word, or annotate a passage. Each saved edit has a named revision, so you can return to the wording behind a research decision and export the corpus with its history. Start with the Windows app below or [build the browser editor from source](#try-the-synthetic-workbench).
 
-The [private Docker preview](docs/REMOTE-PREVIEW.md) serves a working copy through Cloudflare Access and picks up local source changes.
+## Open the Windows preview
 
-The **0.2.0-dev.12 Electron desktop preview** reuses the Rust authority and transcript
-editor, adding native project import/open, exact-revision saving/export, backups,
-stable draft storage and managed process lifecycle. See
-[desktop build, workflows and architecture](docs/ELECTRON-DESKTOP.md).
+1. Download `open-k-folds-workbench-0.2.0-dev.12-windows-x64.zip` from the [Windows x64 engineering preview release](https://github.com/Open-K-Folds/corpus-workbench/releases/tag/v0.2.0-dev.12).
+2. Extract the **entire ZIP** and open `Open-K-Folds Workbench.exe`. The package includes the local server and a practice corpus. Windows shows **Unknown publisher**. The release page provides checksums and GitHub build provenance.
+3. Choose **Start a new practice copy**. In **Who gets the notice?**, select “I only heard after the meeting.” and choose **Co-analyse** to see the excerpt and its source words. [Practice walkthrough](docs/CO-ANALYSIS.md)
 
-The workspace opens directly on the transcript. Drag the numbered handle
-beside a turn, use the scrubber below the text, or select words with the
-pointer. The left rail opens the library and analysis tools. Choose
-**Co-analyse** on a selection to
-write a first reading, consult a local model, check its quotations and record
-your assessment at the source anchors. Try the fictional noticeboard conversation
-in the [co-analysis guide](docs/CO-ANALYSIS.md). The interaction draws on
-Chuanqi Sun’s [Spaceship IDE](https://github.com/chuanqisun/spaceship).
+The earlier v0.2.0-dev.11 release provides the Windows CLI/browser package and Linux amd64 and ARM64 container archives. [CLI and container downloads](https://github.com/Open-K-Folds/corpus-workbench/releases/tag/v0.2.0-dev.11)
 
-Saved annotations have numbered pins beside their transcript passages. Focus a
-pin to see the words it covers, then open it to read the quote, note and source.
-The evidence-card interaction draws on Beyond Chat’s [Story Pilot](https://beyondchat.design/lab/story-pilot/),
-which adapts the margin pins and attention boxes from Chuanqi Sun’s Spaceship IDE.
+## Use an authorized project
 
-Select words and choose **Label meaning** to say what they refer to in English.
-Save a word or phrase, or attach a sense from the built-in English dictionary.
-The saved label appears beside the original wording. **Show in transcript**
-returns to those words. **Find a meaning** searches labelled passages across
-transcripts. **Spoken languages** sets the language or variety people speak.
+| What you have | What to choose in the desktop launcher |
+| --- | --- |
+| A recording and an existing transcript | **Recording + transcript** accepts UTF-8 text or supported Omnilingual JSON. Select both files, inspect the preview, then choose **Import for review** to create an unreviewed working copy. |
+| A TEITOK project | **Import TEITOK package** takes a copy of the whole folder, including settings, XML, schemas, stand-off annotations and referenced media. Bring externally referenced media into the package before import. |
+| A saved Workbench project | Choose it under **Recent projects**, or use **Open existing workbench** to select the folder containing `ledger.sqlite` and the `objects` directory. This resumes its corrections and review history. |
 
-**Training collections** turns selected words into reviewed examples for machine learning.
-Label a passage, compare different accounts or collect a difficult negative. Reopen the
-collection and export its labels, source readings and optional model proposals as JSONL.
-The [training exercise](docs/CO-ANALYSIS.md#collect-training-examples) uses two fictional interviews.
+The Workbench keeps the original recording and supplied transcript alongside human corrections. When the input gives timing for a whole recording segment, playback uses that segment. Individual word times stay unknown unless supplied. [First research session](docs/FIRST-RESEARCH-SESSION.md) · [Supported inputs and limits](docs/LOCAL-TRANSCRIPT-IMPORT.md)
 
-Download the Windows x64 desktop engineering preview, extract the ZIP and open
-`Open-K-Folds Workbench.exe`. Windows shows **Unknown publisher**. The release
-includes GitHub build provenance for the desktop and source ZIPs, checksums and
-the independent review. [Get v0.2.0-dev.12](https://github.com/Open-K-Folds/corpus-workbench/releases/tag/v0.2.0-dev.12)
+## Work with a transcript
 
-The previous prerelease contains the Windows CLI/browser and Linux container
-packages. [Get v0.2.0-dev.11](https://github.com/Open-K-Folds/corpus-workbench/releases/tag/v0.2.0-dev.11)
-The earlier local desktop build is documented in the
-[first-session qualification](docs/FIRST-SESSION-QUALIFICATION.md).
+Use **Tools** to switch between transcript, research and package tools. On a phone, use the **Transcript** button to return from the project files or inspector to the passage you were reading.
 
-For a first recording-and-transcript session, follow the
-[first research session guide](docs/FIRST-RESEARCH-SESSION.md): import a copy,
-save a correction, explicitly review its exact revision, then optionally run
-local Semantica and reopen the portable export. The guide distinguishes the
-complete corpus package from the derived graph and explains the human review gate.
+- **Correct a word.** In **Workspace settings**, choose **Transcript with library and tools**. Select a word, open **Token**, enter a **Human-corrected reading** and give the revision a name. Choose **Save token**, then open **History** to compare the change with the original. [Transcript editing](docs/TRANSCRIPT-EDITOR-MILESTONE.md)
+- **Read an annotation in context.** Open **Annotations** to mark passages, including words that are apart, or to record relations between annotations. Focus a numbered pin to highlight its passage. Open it to read the saved quotation, note and source. **Show in transcript** returns to the words it covers. [Annotation editing](docs/ANNOTATION-MILESTONE.md)
+- **Find and compare passages.** **Corpus search** finds exact tokens and shows the surrounding words. **Training collections** lets you label a passage or compare two readings, then export reviewed examples and their source references as JSONL. [Corpus search](docs/CORPUS-SEARCH-MILESTONE.md) · [Training exercise](docs/CO-ANALYSIS.md#collect-training-examples)
+- **Check a model’s reading.** In **Co-analyse**, write your own reading, inspect the prompt and check the model’s quotations against the selected words. The desktop can ask a separately running local model. In the browser, copy the prompt and enter the reply yourself. [Co-analysis guide](docs/CO-ANALYSIS.md)
 
-Native Rust and TypeScript corpus authoring for the Open-K-Folds research-intelligence evidence domain. The maintained source includes [annotation editing](docs/ANNOTATION-MILESTONE.md), the [reference inventory foundation](docs/REFERENCE-INVENTORY-MILESTONE.md), [bounded split/merge](docs/RETOKENIZATION-MILESTONE.md), a [packaged TEITOK reader](docs/TEITOK-READER-MILESTONE.md), the [detailed authoring experience](docs/AUTHORING-EXPERIENCE.md), a tested [local container workflow](docs/CONTAINERS.md), [dependency/upgrade qualification](docs/RELEASE-QUALIFICATION.md), [one qualified local Trixie runtime](docs/TRIXIE-RUNTIME-MILESTONE.md) and [reviewed TEITOK copy returns](docs/EDITED-PACKAGE-MILESTONE.md) and [bounded corpus concordance](docs/CORPUS-SEARCH-MILESTONE.md) and the [integrated transcript editor](docs/TRANSCRIPT-EDITOR-MILESTONE.md). The full approved migration is still in progress; the published preview stays immutable.
+Source builds from `main` after v0.2.0-dev.12 also include **Label meaning**. Select a word or phrase to record an English meaning, optionally with a dictionary sense. **Find a meaning** searches labelled passages across the project and **Show in transcript** opens the matching words. Use **Spoken languages** to define the languages and varieties people speak.
 
-Import a complete TEITOK directory, listen to its media, correct tokens, maintain custom language values, create and edit discontinuous spans and relations, compare/undo/restore named revisions, review an exact revision, and export the complete package. SQLite transactions own revisions and review; immutable objects preserve source artifacts. Optional native Semantica generations are derived from approved exact snapshots and excluded from current queries after correction or review rejection.
+## Review and export
+
+In **Review**, check the revision number, choose a decision, write a rationale and select **Record review**. Approval applies to that saved revision. Editing or restoring the transcript creates a revision that needs its own decision. **Decision history** retains earlier rationales. [Review decisions](docs/REVIEW-DECISIONS.md)
+
+```mermaid
+flowchart TD
+    saved["Saved revision"] -->|Export complete package| packageCopy["TEITOK package with media and history"]
+    saved -->|Review and approve| approved["Approved revision"]
+    approved -->|Run local Semantica| validatedGraph["Validated graph"]
+    validatedGraph -->|Export validated graph| handoff["Portable graph folder"]
+```
+
+**Export complete package** saves a ZIP that you can extract and reopen with **Import TEITOK package**. From the CLI, `corpus-workbench export --store STORE --project ID --out NEW_DIRECTORY` writes to a fresh folder. Both preserve untouched files byte for byte and add revision metadata under `Workbench/exports/<UUID>/`.
+
+To bring back supported token edits made in TEITOK, open **Return copy**, select the complete edited folder and choose **Upload and preview**. Compare the edited values with the exported and currently saved values, resolve any conflicts and choose **Save reviewed changes**. [Returned-copy workflow](docs/EDITED-PACKAGE-MILESTONE.md)
+
+The optional **Research handoff** uses a separately installed local Semantica compiler to build a graph from an approved revision. The graph export carries its contract and receipt. Keep the complete corpus package when you need to reopen the source text and recording. [Semantica handoff](docs/SEMANTIC-HANDOFF.md)
 
 ## Try the synthetic workbench
 
-Requirements: Rust 1.90.0 (Cargo/rustfmt/Clippy), Node 24.18.0 with npm, Python 3.10+, and a modern browser. Windows source builds need Visual Studio C++ build tools. Linux needs a C compiler. SQLite is bundled. No cloud account, paid service or model is required.
+To build the browser editor from this checkout, use Rust 1.90.0, Node.js 24.18.0 with npm, Python 3.10 or later, and a C compiler. On Windows, use an x64 Visual Studio Developer PowerShell with the C++ build tools and Windows SDK installed. SQLite is bundled.
 
 ```sh
 cargo build --locked
 npm ci --prefix ui
 npm run build --prefix ui
-python scripts/prepare-synthetic.py --out .private/demo-package
 ```
 
-The browser and Electron desktop app share an Effect UI frontend. It renders the launcher, transcript, playback controls and inspector tools. Corpus search, revision review, training collections and co-analysis use typed messages to track edits and pending results. The Projects drawer and revision history load when opened. You can retry a failed Projects download while keeping an editing draft open. Native browser controls handle text selection, draft forms and media playback. The UI lockfile pins the framework preview, and the app serves it from its own assets. [Workbench component](ui/src/workbench-view.ts)
+**Windows.** From the checkout root, start the server. This script protects the local demo folders, prepares the synthetic package on first use and reopens the same working copy on later runs.
 
-On Linux/macOS, first restrict local storage, then import and serve:
+```powershell
+powershell -NoProfile -File .\scripts\start-workbench.ps1
+```
+
+**Linux or macOS.** From the checkout root, prepare and import the practice package once.
 
 ```sh
 mkdir -p .private .runtime
 chmod 700 .private .runtime
+python3 scripts/prepare-synthetic.py --out .private/demo-package
 ./target/debug/corpus-workbench import --store .private/demo-authority --project synthetic --package .private/demo-package
+```
+
+Start or reopen that demo with the same store and project.
+
+```sh
 ./target/debug/corpus-workbench serve --store .private/demo-authority --project synthetic --ui ui/dist --port 18910
 ```
 
-On Windows, `powershell -File scripts/start-workbench.ps1` protects `.private` and `.runtime` for the current owner and SYSTEM, imports the prepared synthetic package if the demo authority does not exist, and starts the built binary. It refuses to reuse an occupied port. Run from the checkout; this launcher is for the synthetic demo, with a separate authority from research data.
+Leave the server running, open `.runtime/Open-Workbench.html` in a browser and follow **Open protected workbench**. On Windows, double-clicking `Open-Workbench.cmd` opens the same file. The server listens on `127.0.0.1:18910`. The launcher and `.runtime/session-code` contain the private session code, which changes on restart. Keep research projects in separate stores from this demo.
 
-Run `pwsh -NoProfile -File scripts/open-workbench.ps1` on Windows to open the authenticated editor directly, or open the generated local `.runtime/Open-Workbench.html` and follow its link. The listener is **127.0.0.1 only**. That file and `.runtime/session-code` contain the temporary session capability; keep them private. A fresh server start changes the capability. CLI and API options are listed by `corpus-workbench help`. From a Mac, open an existing Windows preview through your authorized private remote desktop; see [private preview access](docs/PRIVATE-PREVIEW.md).
-
-## Use an authorized project
-
-Copy the **entire** TEITOK project (settings, XML, schemas, sidecars and referenced media), then import that copy into a new protected authority using `--package`, `--store` and `--project`. Never point tests or demo scripts at originals. Absolute/external media dependencies must be brought into the package; missing dependencies block approval/export. Original XML, unknown attributes/elements, whitespace, token IDs and stand-off files remain byte-preserved until a supported explicit edit changes its lexical range. Raw ASR remains distinct from human corrections and optional normalized forms. Chunk bounds do not become invented word timings.
-
-`export --out NEW_DIRECTORY` refuses to overwrite an existing directory and adds revision metadata in a fresh `Workbench/exports/<UUID>/` namespace. No-op original package files remain byte-identical. ZIP downloads include the complete exported package. Reimport validates receipts, snapshots, definitions, history and derived objects. To bring supported token edits back from a separate TEITOK export copy, open **Return copy**, choose its complete folder, preview changes, resolve conflicts and save a named revision. The original importer remains strict. See the [reconciliation scope and evidence](docs/EDITED-PACKAGE-MILESTONE.md). Existing TEITOK remains a compatibility fallback; its runtime is separately installed and pinned, not bundled here.
+For other ways to run the editor, see the [desktop build and backup guide](docs/ELECTRON-DESKTOP.md), [local Docker workflow](docs/CONTAINERS.md) or [private Docker preview with Cloudflare Access](docs/REMOTE-PREVIEW.md).
 
 ## Check the implementation
+
+After the browser build above, run the following checks from the checkout root. The root npm install supplies dependencies for the desktop unit tests. On Windows, use `python` for the two `python3` commands.
 
 ```sh
 cargo fmt --all --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
-npm run build --prefix ui
+npm ci --ignore-scripts
+npm run test:desktop
+npm run test:audio --prefix ui
 npm exec --prefix ui -- playwright install chromium
 npm run test:e2e --prefix ui
-python -m unittest discover -s scripts/tests -p 'test_*.py' -v
-npm run test:desktop
-python -m unittest discover -s tests -p 'test_cqp_literal_adapter.py' -v
+python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
+python3 -m unittest discover -s tests -p 'test_cqp_literal_adapter.py' -v
 npm audit --prefix ui --audit-level=low
 ```
 
-The suite contains native contract/recovery tests, host browser flows and container browser/persistence journeys. Browser QA uses a fresh synthetic package and isolated browser on port 18912; it tests playback, Unicode correction, spans/relations, review, export, conflict, diff, undo/redo/restore and project/session boundaries. Set `WB_CHROME` to an installed browser executable if necessary. CI targets Windows x86-64, Linux x86-64 and Linux ARM64 plus browser/container QA; inspect the run for the exact commit to determine its results. ARM64 CI is not Raspberry Pi validation. See [milestones](MILESTONES.md), [control/player qualification](docs/CONTROLS-MILESTONE.md) and [release policy](docs/RELEASE-POLICY.md) for exact validation evidence and limits.
+Browser tests use synthetic projects. Set `WB_CHROME` to an installed browser executable to use it with Playwright. CI targets Windows x64 and Linux x64/ARM64 and runs browser and container checks. [CI workflows](.github/workflows) · [Release qualification](docs/RELEASE-QUALIFICATION.md) · [Workspace goals](docs/CODEX-WORKSPACE-GOALS.md)
 
 ## Scope and data rights
 
-Retokenization supports only the closed, proved text dialect documented above. Arbitrary token restructuring, deletion, automatic alignment, original TEITOK CWB/CQP index rebuilding and full query parity, multi-user roles, production deployment and automated corpus-wide linguistic inference are deferred. Existing byte-offset CWB indexes can become stale after XML edits; do not use them without rebuilding through the retained tool adapter. Nested token structures are readable but not editable. Unknown layers are preserved, not claimed to be fully interpreted. Crash tests exercise abrupt process exit and transaction stages; they do not simulate physical power loss. Native Semantica is an optional locally supplied compiler boundary documented in [SEMANTIC-HANDOFF.md](docs/SEMANTIC-HANDOFF.md); the base workbench is standalone.
+The Rust backend stores revisions and review decisions in SQLite and preserves source files as immutable objects. The browser and Electron desktop share a TypeScript editor built with Effect UI. Split and merge support specific TEITOK structures. Nested tokens are read-only, unknown layers are preserved, and stale CWB indexes require an adapter rebuild before compatibility export. Multi-user deployment, full CQP query support and physical Raspberry Pi qualification remain open. [Supported split and merge operations](docs/RETOKENIZATION-MILESTONE.md) · [Milestones](MILESTONES.md)
 
-All public fixtures and public screenshots must be synthetic. Corpus rights and software licensing are separate; this license grants no rights to recordings, creator data or research transcripts. No actual corpus content, identifying pilot measurements, private compiler code or private history is published here.
+Use synthetic material for all public fixtures and screenshots. The GPL-3.0-or-later license covers the software. Each corpus has its own terms for recordings, transcripts and use in training. [License](LICENSE) · [Notices](NOTICE) · [Dependency inventory](evidence/dependency-inventory.json) · [Provenance](docs/PROVENANCE.md)
 
-GPL-3.0-or-later; see [LICENSE](LICENSE), [NOTICE](NOTICE), [dependency inventory](evidence/dependency-inventory.json) and [provenance](docs/PROVENANCE.md). TEITOK notices are retained. LaBB-CAT supplied capability inspiration without AGPL source reuse. This is a licensing inventory, not a claim of legal clearance.
+The transcript controls draw on Chuanqi Sun’s Spaceship IDE. The annotation pins and evidence cards draw on Beyond Chat’s adaptation in Story Pilot. [Spaceship IDE](https://github.com/chuanqisun/spaceship) · [Story Pilot](https://beyondchat.design/lab/story-pilot/)
